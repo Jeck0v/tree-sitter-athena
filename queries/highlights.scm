@@ -1,39 +1,79 @@
-; Athena DSL Highlighting
+; Athena DSL highlighting
 
-; Keywords
-"DEPLOYMENT-ID" @keyword
-"VERSION-ID" @keyword
-"ENVIRONMENT SECTION" @keyword
-"SERVICES SECTION" @keyword
-"SERVICE" @keyword
-(end_service) @keyword
-
-; Properties
-"IMAGE-ID" @property
-"PORT-MAPPING" @property
-"ENV-VARIABLE" @property
-"COMMAND" @property
-"DEPENDS-ON" @property
-"HEALTH-CHECK" @property
-"RESTART-POLICY" @property
-"RESOURCE-LIMITS" @property
-"VOLUME-MAPPING" @property
-"NETWORK-NAME" @property
-
-; Operators
-"TO" @operator
-"CPU" @operator
-"MEMORY" @operator
-
-; Constants
-"always" @constant
-"unless-stopped" @constant
-"on-failure" @constant
-
-; Literals
-(template_var) @variable.special
-(quoted_string) @string
-(number) @number
-(version) @number
-(identifier) @variable
 (comment) @comment
+
+; Sections and blocks
+[
+  "DEPLOYMENT-ID"
+  "VERSION-ID"
+  "ENVIRONMENT"
+  "SERVICES"
+  "SECTION"
+  "SERVICE"
+  "END"
+] @keyword
+
+; Directives
+[
+  "NETWORK-NAME"
+  "VOLUME"
+  "IMAGE-ID"
+  "PORT-MAPPING"
+  "ENV-VARIABLE"
+  "COMMAND"
+  "VOLUME-MAPPING"
+  "DEPENDS-ON"
+  "HEALTH-CHECK"
+  "RESTART-POLICY"
+  "RESOURCE-LIMITS"
+  "BUILD-ARGS"
+  "REPLICAS"
+  "UPDATE-CONFIG"
+  "SWARM-LABELS"
+] @function
+
+; Options inside a directive
+[
+  "TO"
+  "CPU"
+  "MEMORY"
+  "DRIVER"
+  "ATTACHABLE"
+  "ENCRYPTED"
+  "INGRESS"
+  "PARALLELISM"
+  "DELAY"
+  "MONITOR"
+  "FAILURE-ACTION"
+  "MAX-FAILURE-RATIO"
+] @operator
+
+[
+  (network_driver)
+  (protocol)
+  (volume_option)
+  (restart_value)
+  (failure_action)
+] @constant
+
+(boolean) @boolean
+
+(service name: (identifier) @type)
+(deployment_id (identifier) @type)
+(depends_on (identifier) @type)
+(network_name (identifier) @variable)
+(volume_def (identifier) @variable)
+(kv_pair key: (identifier) @property)
+
+(string) @string
+(template_var) @string.special
+
+[
+  (number)
+  (decimal)
+  (duration)
+  (version)
+] @number
+
+["(" ")"] @punctuation.bracket
+["," "="] @punctuation.delimiter

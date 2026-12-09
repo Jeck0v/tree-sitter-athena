@@ -1,0 +1,91 @@
+==================
+Every directive
+==================
+
+DEPLOYMENT-ID app // inline
+VERSION-ID 1.2
+
+ENVIRONMENT  SECTION
+NETWORK-NAME net DRIVER OVERLAY ATTACHABLE TRUE
+VOLUME data
+
+SERVICES
+SECTION
+/* block
+   comment */
+SERVICE web
+IMAGE-ID nginx:alpine
+PORT-MAPPING 53 TO 53 (udp)
+VOLUME-MAPPING "./c" TO "/c" (ro,z)
+ENV-VARIABLE {{DB_URL}}
+ENV-VARIABLE MODE=dev
+COMMAND "npm start"
+RESTART-POLICY no
+RESOURCE-LIMITS CPU "0.5" MEMORY "512M"
+BUILD-ARGS NODE="20"
+REPLICAS 2
+UPDATE-CONFIG PARALLELISM 1 DELAY 10s FAILURE-ACTION ROLLBACK MONITOR 1m MAX-FAILURE-RATIO 0.1
+SWARM-LABELS tier="web"
+DEPENDS-ON db
+END SERVICE
+
+---
+
+(source_file
+  (deployment_section
+    (deployment_id
+      (identifier))
+    (comment)
+    (version_id
+      (version)))
+  (environment_section
+    (network_name
+      (identifier)
+      (network_driver)
+      (boolean))
+    (volume_def
+      (identifier)))
+  (services_section
+    (comment)
+    (service
+      (identifier)
+      (image_id
+        (string))
+      (port_mapping
+        (number)
+        (number)
+        (protocol))
+      (volume_mapping
+        (string)
+        (string)
+        (volume_option)
+        (volume_option))
+      (env_variable
+        (template_var))
+      (env_variable
+        (string))
+      (command
+        (string))
+      (restart_policy
+        (restart_value))
+      (resource_limits
+        (string)
+        (string))
+      (build_args
+        (kv_pair
+          (identifier)
+          (string)))
+      (replicas
+        (number))
+      (update_config
+        (number)
+        (duration)
+        (failure_action)
+        (duration)
+        (decimal))
+      (swarm_labels
+        (kv_pair
+          (identifier)
+          (string)))
+      (depends_on
+        (identifier)))))

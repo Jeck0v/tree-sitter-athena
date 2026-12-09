@@ -1,52 +1,71 @@
 {
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "athena",
+  "word": "identifier",
   "rules": {
     "source_file": {
-      "type": "REPEAT",
-      "content": {
-        "type": "SYMBOL",
-        "name": "line"
-      }
-    },
-    "line": {
-      "type": "CHOICE",
+      "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "deployment_directive"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "deployment_section"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
-          "type": "SYMBOL",
-          "name": "version_directive"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "environment_section"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
-          "type": "SYMBOL",
-          "name": "section_directive"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "service_directive"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "service_property"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "end_service"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "comment"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "empty_line"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "services_section"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
-    "deployment_directive": {
+    "deployment_section": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "deployment_id"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "version_id"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "deployment_id": {
       "type": "SEQ",
       "members": [
         {
@@ -59,7 +78,7 @@
         }
       ]
     },
-    "version_directive": {
+    "version_id": {
       "type": "SEQ",
       "members": [
         {
@@ -72,25 +91,126 @@
         }
       ]
     },
-    "section_directive": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "ENVIRONMENT SECTION"
-        },
-        {
-          "type": "STRING",
-          "value": "SERVICES SECTION"
-        }
-      ]
-    },
-    "service_directive": {
+    "environment_section": {
       "type": "SEQ",
       "members": [
         {
           "type": "STRING",
-          "value": "SERVICE"
+          "value": "ENVIRONMENT"
+        },
+        {
+          "type": "STRING",
+          "value": "SECTION"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "network_name"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "volume_def"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "network_name": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "NETWORK-NAME"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_network_option"
+          }
+        }
+      ]
+    },
+    "_network_option": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "DRIVER"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "network_driver"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "ATTACHABLE"
+                },
+                {
+                  "type": "STRING",
+                  "value": "ENCRYPTED"
+                },
+                {
+                  "type": "STRING",
+                  "value": "INGRESS"
+                }
+              ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "boolean"
+            }
+          ]
+        }
+      ]
+    },
+    "network_driver": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "BRIDGE"
+        },
+        {
+          "type": "STRING",
+          "value": "OVERLAY"
+        },
+        {
+          "type": "STRING",
+          "value": "HOST"
+        },
+        {
+          "type": "STRING",
+          "value": "NONE"
+        }
+      ]
+    },
+    "volume_def": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "VOLUME"
         },
         {
           "type": "SYMBOL",
@@ -98,9 +218,48 @@
         }
       ]
     },
-    "end_service": {
+    "services_section": {
       "type": "SEQ",
       "members": [
+        {
+          "type": "STRING",
+          "value": "SERVICES"
+        },
+        {
+          "type": "STRING",
+          "value": "SECTION"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "service"
+          }
+        }
+      ]
+    },
+    "service": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "SERVICE"
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_service_item"
+          }
+        },
         {
           "type": "STRING",
           "value": "END"
@@ -111,164 +270,83 @@
         }
       ]
     },
-    "service_property": {
+    "_service_item": {
       "type": "CHOICE",
       "members": [
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "IMAGE-ID"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "value"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "image_id"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "PORT-MAPPING"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "port_mapping"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "port_mapping"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "ENV-VARIABLE"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "template_var"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "env_variable"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "COMMAND"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "quoted_string"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "command"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "DEPENDS-ON"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "identifier"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "volume_mapping"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "HEALTH-CHECK"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "quoted_string"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "depends_on"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "RESTART-POLICY"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "restart_policy"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "health_check"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "RESOURCE-LIMITS"
-            },
-            {
-              "type": "STRING",
-              "value": "CPU"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "quoted_string"
-            },
-            {
-              "type": "STRING",
-              "value": "MEMORY"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "quoted_string"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "restart_policy"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "VOLUME-MAPPING"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "quoted_string"
-            },
-            {
-              "type": "STRING",
-              "value": "TO"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "quoted_string"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "resource_limits"
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "NETWORK-NAME"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "identifier"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "build_args"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "replicas"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "update_config"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "swarm_labels"
+        }
+      ]
+    },
+    "image_id": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "IMAGE-ID"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string"
         }
       ]
     },
     "port_mapping": {
       "type": "SEQ",
       "members": [
+        {
+          "type": "STRING",
+          "value": "PORT-MAPPING"
+        },
         {
           "type": "SYMBOL",
           "name": "number"
@@ -280,18 +358,205 @@
         {
           "type": "SYMBOL",
           "name": "number"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "("
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "protocol"
+                },
+                {
+                  "type": "STRING",
+                  "value": ")"
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
-    "template_var": {
-      "type": "PATTERN",
-      "value": "\\{\\{[A-Z_][A-Z0-9_]*\\}\\}"
+    "protocol": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "tcp"
+        },
+        {
+          "type": "STRING",
+          "value": "udp"
+        }
+      ]
     },
-    "quoted_string": {
-      "type": "PATTERN",
-      "value": "\"[^\"]*\""
+    "env_variable": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "ENV-VARIABLE"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "template_var"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "string"
+            }
+          ]
+        }
+      ]
+    },
+    "command": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "COMMAND"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string"
+        }
+      ]
+    },
+    "volume_mapping": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "VOLUME-MAPPING"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string"
+        },
+        {
+          "type": "STRING",
+          "value": "TO"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "("
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "volume_option"
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": ","
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "volume_option"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "STRING",
+                  "value": ")"
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "volume_option": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "ro"
+        },
+        {
+          "type": "STRING",
+          "value": "rw"
+        },
+        {
+          "type": "STRING",
+          "value": "z"
+        },
+        {
+          "type": "STRING",
+          "value": "Z"
+        }
+      ]
+    },
+    "depends_on": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "DEPENDS-ON"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        }
+      ]
+    },
+    "health_check": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "HEALTH-CHECK"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string"
+        }
+      ]
     },
     "restart_policy": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "RESTART-POLICY"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "restart_value"
+        }
+      ]
+    },
+    "restart_value": {
       "type": "CHOICE",
       "members": [
         {
@@ -305,38 +570,296 @@
         {
           "type": "STRING",
           "value": "on-failure"
+        },
+        {
+          "type": "STRING",
+          "value": "no"
+        }
+      ]
+    },
+    "resource_limits": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "RESOURCE-LIMITS"
+        },
+        {
+          "type": "STRING",
+          "value": "CPU"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string"
+        },
+        {
+          "type": "STRING",
+          "value": "MEMORY"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string"
+        }
+      ]
+    },
+    "build_args": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "BUILD-ARGS"
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SYMBOL",
+            "name": "kv_pair"
+          }
+        }
+      ]
+    },
+    "replicas": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "REPLICAS"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "number"
+        }
+      ]
+    },
+    "update_config": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "UPDATE-CONFIG"
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_update_option"
+          }
+        }
+      ]
+    },
+    "_update_option": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "PARALLELISM"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "number"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "DELAY"
+                },
+                {
+                  "type": "STRING",
+                  "value": "MONITOR"
+                }
+              ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "duration"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "FAILURE-ACTION"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "failure_action"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "MAX-FAILURE-RATIO"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "decimal"
+            }
+          ]
+        }
+      ]
+    },
+    "failure_action": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "CONTINUE"
+        },
+        {
+          "type": "STRING",
+          "value": "PAUSE"
+        },
+        {
+          "type": "STRING",
+          "value": "ROLLBACK"
+        }
+      ]
+    },
+    "swarm_labels": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "SWARM-LABELS"
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SYMBOL",
+            "name": "kv_pair"
+          }
+        }
+      ]
+    },
+    "kv_pair": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "key",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "="
+        },
+        {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "SYMBOL",
+            "name": "string"
+          }
         }
       ]
     },
     "identifier": {
       "type": "PATTERN",
-      "value": "[a-zA-Z_][a-zA-Z0-9_-]*"
+      "value": "[A-Za-z_][A-Za-z0-9_-]*"
     },
-    "version": {
-      "type": "PATTERN",
-      "value": "\\d+\\.\\d+\\.\\d+"
+    "string": {
+      "type": "TOKEN",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "\"[^\"]*\""
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^\\s\"]\\S*"
+          }
+        ]
+      }
+    },
+    "template_var": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "\\{\\{[A-Za-z_][A-Za-z0-9_-]*\\}\\}"
+        }
+      }
+    },
+    "boolean": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "TRUE"
+        },
+        {
+          "type": "STRING",
+          "value": "FALSE"
+        }
+      ]
     },
     "number": {
       "type": "PATTERN",
       "value": "\\d+"
     },
-    "value": {
+    "decimal": {
       "type": "PATTERN",
-      "value": "[^\\s]+"
+      "value": "\\d+(\\.\\d+)?"
+    },
+    "duration": {
+      "type": "PATTERN",
+      "value": "\\d+[smh]"
+    },
+    "version": {
+      "type": "PATTERN",
+      "value": "\\d+\\.\\d+(\\.\\d+)?"
     },
     "comment": {
-      "type": "PATTERN",
-      "value": "\\/\\/.*"
-    },
-    "empty_line": {
-      "type": "PATTERN",
-      "value": "\\s*"
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 2,
+        "content": {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "PATTERN",
+              "value": "\\/\\/[^\\n]*"
+            },
+            {
+              "type": "PATTERN",
+              "value": "\\/\\*[^*]*\\*+([^/*][^*]*\\*+)*\\/"
+            }
+          ]
+        }
+      }
     }
   },
   "extras": [
     {
       "type": "PATTERN",
       "value": "\\s"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "comment"
     }
   ],
   "conflicts": [],

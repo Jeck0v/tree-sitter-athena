@@ -1,6 +1,41 @@
 [
   {
-    "type": "deployment_directive",
+    "type": "boolean",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "build_args",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "kv_pair",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "command",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "depends_on",
     "named": true,
     "fields": {},
     "children": {
@@ -15,12 +50,7 @@
     }
   },
   {
-    "type": "end_service",
-    "named": true,
-    "fields": {}
-  },
-  {
-    "type": "line",
+    "type": "deployment_id",
     "named": true,
     "fields": {},
     "children": {
@@ -28,35 +58,153 @@
       "required": true,
       "types": [
         {
-          "type": "comment",
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "deployment_section",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "deployment_id",
           "named": true
         },
         {
-          "type": "deployment_directive",
+          "type": "version_id",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "env_variable",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "string",
           "named": true
         },
         {
-          "type": "empty_line",
+          "type": "template_var",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "environment_section",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "network_name",
           "named": true
         },
         {
-          "type": "end_service",
+          "type": "volume_def",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "failure_action",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "health_check",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "image_id",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "kv_pair",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "network_driver",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "network_name",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "boolean",
           "named": true
         },
         {
-          "type": "section_directive",
+          "type": "identifier",
           "named": true
         },
         {
-          "type": "service_directive",
-          "named": true
-        },
-        {
-          "type": "service_property",
-          "named": true
-        },
-        {
-          "type": "version_directive",
+          "type": "network_driver",
           "named": true
         }
       ]
@@ -73,22 +221,21 @@
         {
           "type": "number",
           "named": true
+        },
+        {
+          "type": "protocol",
+          "named": true
         }
       ]
     }
   },
   {
-    "type": "restart_policy",
+    "type": "protocol",
     "named": true,
     "fields": {}
   },
   {
-    "type": "section_directive",
-    "named": true,
-    "fields": {}
-  },
-  {
-    "type": "service_directive",
+    "type": "replicas",
     "named": true,
     "fields": {},
     "children": {
@@ -96,14 +243,14 @@
       "required": true,
       "types": [
         {
-          "type": "identifier",
+          "type": "number",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "service_property",
+    "type": "resource_limits",
     "named": true,
     "fields": {},
     "children": {
@@ -111,7 +258,73 @@
       "required": true,
       "types": [
         {
-          "type": "identifier",
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "restart_policy",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "restart_value",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "restart_value",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "service",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "build_args",
+          "named": true
+        },
+        {
+          "type": "command",
+          "named": true
+        },
+        {
+          "type": "depends_on",
+          "named": true
+        },
+        {
+          "type": "env_variable",
+          "named": true
+        },
+        {
+          "type": "health_check",
+          "named": true
+        },
+        {
+          "type": "image_id",
           "named": true
         },
         {
@@ -119,7 +332,11 @@
           "named": true
         },
         {
-          "type": "quoted_string",
+          "type": "replicas",
+          "named": true
+        },
+        {
+          "type": "resource_limits",
           "named": true
         },
         {
@@ -127,11 +344,30 @@
           "named": true
         },
         {
-          "type": "template_var",
+          "type": "swarm_labels",
           "named": true
         },
         {
-          "type": "value",
+          "type": "update_config",
+          "named": true
+        },
+        {
+          "type": "volume_mapping",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "services_section",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "service",
           "named": true
         }
       ]
@@ -147,14 +383,64 @@
       "required": false,
       "types": [
         {
-          "type": "line",
+          "type": "deployment_section",
+          "named": true
+        },
+        {
+          "type": "environment_section",
+          "named": true
+        },
+        {
+          "type": "services_section",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "version_directive",
+    "type": "swarm_labels",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "kv_pair",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "update_config",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "decimal",
+          "named": true
+        },
+        {
+          "type": "duration",
+          "named": true
+        },
+        {
+          "type": "failure_action",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "version_id",
     "named": true,
     "fields": {},
     "children": {
@@ -169,11 +455,86 @@
     }
   },
   {
+    "type": "volume_def",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "volume_mapping",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "volume_option",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "volume_option",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "(",
+    "named": false
+  },
+  {
+    "type": ")",
+    "named": false
+  },
+  {
+    "type": ",",
+    "named": false
+  },
+  {
+    "type": "=",
+    "named": false
+  },
+  {
+    "type": "ATTACHABLE",
+    "named": false
+  },
+  {
+    "type": "BRIDGE",
+    "named": false
+  },
+  {
+    "type": "BUILD-ARGS",
+    "named": false
+  },
+  {
     "type": "COMMAND",
     "named": false
   },
   {
+    "type": "CONTINUE",
+    "named": false
+  },
+  {
     "type": "CPU",
+    "named": false
+  },
+  {
+    "type": "DELAY",
     "named": false
   },
   {
@@ -185,6 +546,14 @@
     "named": false
   },
   {
+    "type": "DRIVER",
+    "named": false
+  },
+  {
+    "type": "ENCRYPTED",
+    "named": false
+  },
+  {
     "type": "END",
     "named": false
   },
@@ -193,7 +562,15 @@
     "named": false
   },
   {
-    "type": "ENVIRONMENT SECTION",
+    "type": "ENVIRONMENT",
+    "named": false
+  },
+  {
+    "type": "FAILURE-ACTION",
+    "named": false
+  },
+  {
+    "type": "FALSE",
     "named": false
   },
   {
@@ -201,7 +578,19 @@
     "named": false
   },
   {
+    "type": "HOST",
+    "named": false
+  },
+  {
     "type": "IMAGE-ID",
+    "named": false
+  },
+  {
+    "type": "INGRESS",
+    "named": false
+  },
+  {
+    "type": "MAX-FAILURE-RATIO",
     "named": false
   },
   {
@@ -209,11 +598,35 @@
     "named": false
   },
   {
+    "type": "MONITOR",
+    "named": false
+  },
+  {
     "type": "NETWORK-NAME",
     "named": false
   },
   {
+    "type": "NONE",
+    "named": false
+  },
+  {
+    "type": "OVERLAY",
+    "named": false
+  },
+  {
+    "type": "PARALLELISM",
+    "named": false
+  },
+  {
+    "type": "PAUSE",
+    "named": false
+  },
+  {
     "type": "PORT-MAPPING",
+    "named": false
+  },
+  {
+    "type": "REPLICAS",
     "named": false
   },
   {
@@ -225,11 +638,23 @@
     "named": false
   },
   {
+    "type": "ROLLBACK",
+    "named": false
+  },
+  {
+    "type": "SECTION",
+    "named": false
+  },
+  {
     "type": "SERVICE",
     "named": false
   },
   {
-    "type": "SERVICES SECTION",
+    "type": "SERVICES",
+    "named": false
+  },
+  {
+    "type": "SWARM-LABELS",
     "named": false
   },
   {
@@ -237,11 +662,27 @@
     "named": false
   },
   {
+    "type": "TRUE",
+    "named": false
+  },
+  {
+    "type": "UPDATE-CONFIG",
+    "named": false
+  },
+  {
     "type": "VERSION-ID",
     "named": false
   },
   {
+    "type": "VOLUME",
+    "named": false
+  },
+  {
     "type": "VOLUME-MAPPING",
+    "named": false
+  },
+  {
+    "type": "Z",
     "named": false
   },
   {
@@ -250,15 +691,24 @@
   },
   {
     "type": "comment",
+    "named": true,
+    "extra": true
+  },
+  {
+    "type": "decimal",
     "named": true
   },
   {
-    "type": "empty_line",
+    "type": "duration",
     "named": true
   },
   {
     "type": "identifier",
     "named": true
+  },
+  {
+    "type": "no",
+    "named": false
   },
   {
     "type": "number",
@@ -269,23 +719,39 @@
     "named": false
   },
   {
-    "type": "quoted_string",
+    "type": "ro",
+    "named": false
+  },
+  {
+    "type": "rw",
+    "named": false
+  },
+  {
+    "type": "string",
     "named": true
+  },
+  {
+    "type": "tcp",
+    "named": false
   },
   {
     "type": "template_var",
     "named": true
   },
   {
+    "type": "udp",
+    "named": false
+  },
+  {
     "type": "unless-stopped",
     "named": false
   },
   {
-    "type": "value",
+    "type": "version",
     "named": true
   },
   {
-    "type": "version",
-    "named": true
+    "type": "z",
+    "named": false
   }
 ]
