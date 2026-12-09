@@ -23,6 +23,7 @@ COMMAND "npm start"
 RESTART-POLICY no
 RESOURCE-LIMITS CPU "0.5" MEMORY "512M"
 BUILD-ARGS NODE="20"
+BUILD-CONTEXT ./api
 REPLICAS 2
 UPDATE-CONFIG PARALLELISM 1 DELAY 10s FAILURE-ACTION ROLLBACK MONITOR 1m MAX-FAILURE-RATIO 0.1
 SWARM-LABELS tier="web"
@@ -75,6 +76,8 @@ END SERVICE
         (kv_pair
           (identifier)
           (string)))
+      (build_context
+        (string))
       (replicas
         (number))
       (update_config

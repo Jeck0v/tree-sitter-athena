@@ -50,6 +50,7 @@ module.exports = grammar({
         $.restart_policy,
         $.resource_limits,
         $.build_args,
+        $.build_context,
         $.replicas,
         $.update_config,
         $.swarm_labels,
@@ -76,6 +77,7 @@ module.exports = grammar({
     restart_value: (_) => choice("always", "unless-stopped", "on-failure", "no"),
     resource_limits: ($) => seq("RESOURCE-LIMITS", "CPU", $.string, "MEMORY", $.string),
     build_args: ($) => seq("BUILD-ARGS", repeat1($.kv_pair)),
+    build_context: ($) => seq("BUILD-CONTEXT", $.string),
 
     replicas: ($) => seq("REPLICAS", $.number),
     update_config: ($) => seq("UPDATE-CONFIG", repeat1($._update_option)),

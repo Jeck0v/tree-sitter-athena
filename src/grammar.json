@@ -315,6 +315,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "build_context"
+        },
+        {
+          "type": "SYMBOL",
           "name": "replicas"
         },
         {
@@ -615,6 +619,19 @@
             "type": "SYMBOL",
             "name": "kv_pair"
           }
+        }
+      ]
+    },
+    "build_context": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "BUILD-CONTEXT"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "string"
         }
       ]
     },

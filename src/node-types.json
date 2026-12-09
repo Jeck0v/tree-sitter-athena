@@ -20,6 +20,21 @@
     }
   },
   {
+    "type": "build_context",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "command",
     "named": true,
     "fields": {},
@@ -308,6 +323,10 @@
           "named": true
         },
         {
+          "type": "build_context",
+          "named": true
+        },
+        {
           "type": "command",
           "named": true
         },
@@ -519,6 +538,10 @@
   },
   {
     "type": "BUILD-ARGS",
+    "named": false
+  },
+  {
+    "type": "BUILD-CONTEXT",
     "named": false
   },
   {
